@@ -62,7 +62,7 @@ lemma uniform_ContinuousOn_inv {s : Set 𝕜} (hs : 𝓟 s ⊓ 𝓝 0 = ⊥) :
     UniformContinuousOn Inv.inv s := by
   simpa only [UniformContinuousOn, Tendsto, ← prod_principal_principal] using titi hs hs
 
-lemma TendstoUniformlyOn.inv (hF : TendstoUniformlyOn F f p s) (hf : 𝓟 (f '' s) ⊓ 𝓝 0 = ⊥) :
+lemma TendstoUniformlyOn.inv' (hF : TendstoUniformlyOn F f p s) (hf : 𝓟 (f '' s) ⊓ 𝓝 0 = ⊥) :
     TendstoUniformlyOn F⁻¹ f⁻¹ p s := by
   have : 𝓝ᵘ (f '' s) ⊓ 𝓝 0 = ⊥ := by
     rw [inf_comm] at hf ⊢
@@ -136,7 +136,7 @@ variable [TopologicalSpace α]
 lemma TendstoUniformlyOn.inv_of_compact (hF : TendstoUniformlyOn F f p K)
     (hf : ContinuousOn f K) (hK : IsCompact K) (hfz : ∀ x ∈ K, f x ≠ 0) :
     TendstoUniformlyOn F⁻¹ f⁻¹ p K := by
-  apply hF.inv
+  apply hF.inv'
   rw [inf_comm, inf_principal_eq_bot]
   exact (hK.image_of_continuousOn hf).isClosed.compl_mem_nhds (λ ⟨z, h1, h2⟩ => hfz z h1 h2)
 

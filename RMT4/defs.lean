@@ -82,7 +82,7 @@ noncomputable def embedding.inv (w : ℂ) {r : ℝ} (hr : 0 < r) : embedding ((c
     · simpa only [sub_ne_zero] using ne_center_of_not_mem_closed_ball hr.le hx
     · simpa only [sub_ne_zero] using ne_center_of_not_mem_closed_ball hr.le hy
   maps_to := λ x hx => by
-    replace hx : r < ‖x - w‖ := by simpa [𝔻] using hx
+    replace hx : r < ‖x - w‖ := by simpa [𝔻, dist_eq_norm] using hx
     simpa only [𝔻, mem_ball_zero_iff, norm_div, div_lt_one (hr.trans hx), norm_real,
       Real.norm_eq_abs, abs_of_nonneg hr.le]
 

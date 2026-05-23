@@ -69,7 +69,8 @@ lemma non_injective_schwarz {f : ℂ → ℂ} (f_diff : DifferentiableOn ℂ f �
   by_cases h : ‖deriv g 0‖ = 1
   case pos =>
     have g_lin : EqOn g (λ (z : ℂ) => z • deriv g 0) (ball 0 1) := by
-      have h2 : MapsTo g (ball 0 1) (ball (g 0) 1) := by rwa [g_0_eq_0]
+      have h2 : MapsTo g (ball 0 1) (closedBall (g 0) 1) :=
+        (by rwa [g_0_eq_0] : MapsTo g (ball 0 1) (ball (g 0) 1)).mono_right Metric.ball_subset_closedBall
       have h1 : Set.EqOn g (fun z => g 0 + (z - 0) • dslope g 0 0) (Metric.ball 0 1) := by
         apply affine_of_mapsTo_ball_of_exists_norm_dslope_eq_div g_diff h2 (mem_ball_self zero_lt_one)
         rwa [dslope_same, div_one]
@@ -82,7 +83,9 @@ lemma non_injective_schwarz {f : ℂ → ℂ} (f_diff : DifferentiableOn ℂ f �
       simp [g'0_ne_0]
     cases f_noninj g_inj.of_comp
   case neg =>
-    have g'0_le_1 := norm_deriv_le_one_of_mapsTo_ball g_diff g_maps g_0_eq_0 zero_lt_one
+    have g_maps_cb : MapsTo g (ball 0 1) (closedBall (g 0) 1) := by
+      rw [g_0_eq_0]; exact g_maps.mono_right Metric.ball_subset_closedBall
+    have g'0_le_1 := norm_deriv_le_one_of_mapsTo_ball g_diff g_maps_cb zero_lt_one
     have g'0_lt_1 : ‖deriv g 0‖ < 1 := Ne.lt_of_le h g'0_le_1
     have g'0_eq_mul : deriv g 0 = deriv (φ u_in_𝔻) u * deriv f 0 :=
       deriv_comp 0 ((φ u_in_𝔻).is_diff.differentiableAt (isOpen_ball.mem_nhds u_in_𝔻))

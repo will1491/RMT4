@@ -26,7 +26,9 @@ lemma IsCompact_𝓙 [good_domain U] : IsCompact (𝓙 U) := by
       refine λ z hz => (map_mono inf_le_left).trans ?_
       exact ((UniformOnFun.uniformContinuous_eval_of_mem ℂ (compacts U)
         (mem_singleton z) ⟨singleton_subset_iff.2 hz, isCompact_singleton⟩).continuous).tendsto f
-    refine Or.inr ⟨f z₀, λ z hz => tendsto_nhds_unique ((this z hz).congr' ?_) (this z₀ hz₀)⟩
+    haveI hl_nebot : l.NeBot := hf
+    refine Or.inr ⟨f z₀, fun z hz => ?_⟩
+    refine tendsto_nhds_unique (l := l) ((this z hz).congr' ?_) (this z₀ hz₀)
     filter_upwards [not_frequently.1 h, h2] with f hf1 hf2
     obtain ⟨w, hw⟩ := hf2.2.resolve_left hf1
     exact (hw hz).trans (hw hz₀).symm

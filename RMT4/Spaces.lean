@@ -24,8 +24,8 @@ def 𝓗 (U : Set ℂ) := {f : 𝓒 U | DifferentiableOn ℂ f U}
 lemma isClosed_𝓗 (hU : IsOpen U) : IsClosed (𝓗 U) := by
   refine isClosed_iff_clusterPt.2 (λ f hf => ?_)
   refine @TendstoLocallyUniformlyOn.differentiableOn _ _ _ _ _ _ id f _ hf  ?_ ?_ hU
-  · simp [← tendsto_𝓒_iff hU, Tendsto]
-  · simp [eventually_inf_principal, 𝓗]; exact Eventually.of_forall (λ g => id)
+  · exact (tendsto_𝓒_iff hU).mp (tendsto_id.mono_left inf_le_left)
+  · exact Filter.mem_inf_of_right (Filter.mem_principal.mpr (fun g hg => hg))
 
 lemma ContinuousOn_uderiv (hU : IsOpen U) : ContinuousOn uderiv (𝓗 U) := by
   rintro f -

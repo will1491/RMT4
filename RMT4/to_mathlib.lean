@@ -40,7 +40,7 @@ lemma has_deriv_at_integral_of_continuous_of_lip
   have h5 : Integrable (λ _ => C) μ := integrable_const _
   have h6 : ∀ᵐ t ∂μ, HasDerivAt (λ z => φ z t) (ψ t) z₀ :=
     (ae_restrict_iff' measurableSet_Ioc).mpr (Eventually.of_forall φ_der)
-  exact (hasDerivAt_integral_of_dominated_loc_of_lip δ_pos h1 h2 h3 h4 h5 h6).2
+  exact (hasDerivAt_integral_of_dominated_loc_of_lip (Metric.ball_mem_nhds z₀ δ_pos) h1 h2 h3 h4 h5 h6).2
 
 section uIoo
 
@@ -108,7 +108,7 @@ theorem integral_eq_sub' (h : ContDiffOn ℝ 1 f (Icc a b)) (hab : a < b) :
     ∫ y in a..b, derivWithin f (Icc a b) y = f b - f a := by
   apply integral_eq_sub_of_hasDerivAt_of_le hab.le h.continuousOn
   · intro t ht
-    apply ((h.differentiableOn le_rfl) t (Ioo_subset_Icc_self ht)).hasDerivWithinAt.hasDerivAt
+    apply ((h.differentiableOn one_ne_zero) t (Ioo_subset_Icc_self ht)).hasDerivWithinAt.hasDerivAt
     exact Icc_mem_nhds ht.1 ht.2
   · apply ContinuousOn.intervalIntegrable_of_Icc hab.le
     exact h.continuousOn_derivWithin (uniqueDiffOn_Icc hab) le_rfl
@@ -124,7 +124,7 @@ theorem integral_derivWithin_smul_comp
     (hg : ContDiffOn ℝ 1 g (uIcc a b)) (hf : ContinuousOn f (g '' uIcc a b)) :
     (∫ x in a..b, derivWithin g (uIcc a b) x • (f ∘ g) x) = (∫ x in g a..g b, f x) := by
   refine integral_comp_smul_deriv'' hg.continuousOn (λ t ht => ?_) (hg.continuousOn_derivWithin'' le_rfl) hf
-  apply (hg.differentiableOn le_rfl t (Set.uIoo_subset_uIcc_self ht)).hasDerivWithinAt.mono_of_mem_nhdsWithin
+  apply (hg.differentiableOn one_ne_zero t (Set.uIoo_subset_uIcc_self ht)).hasDerivWithinAt.mono_of_mem_nhdsWithin
   exact uIcc_mem_nhds_within ht
 
 theorem integral_eq_sub''' (h : ContDiffOn ℝ 1 f (Icc a b)) (hab : a ≤ b) :

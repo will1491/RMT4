@@ -74,7 +74,8 @@ lemma uIcc_mem_nhds_within (h : t ∈ uIoo a b) : uIcc a b ∈ 𝓝[Ioi t] t :=
 
 lemma eventually_mem_uIoo_of_mem_uIoc : ∀ᵐ x, x ∈ Ι a b → x ∈ uIoo a b := by
   apply eventually_of_mem (U := {a, b}ᶜ)
-  · simpa only [mem_ae_iff, compl_compl] using measure_union_null volume_singleton volume_singleton
+  · simpa only [mem_ae_iff, compl_compl, singleton_union]
+      using measure_union_null volume_singleton volume_singleton
   · rw [uIoo_eq_uIoc_sdiff_ends]
     exact λ t h1 h2 => ⟨h2, h1⟩
 end uIoo
@@ -86,9 +87,8 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : ℝ → E}
 lemma derivWithin_of_mem_uIoo {f : ℝ → E} (ht : t ∈ uIoo a b) : derivWithin f (uIcc a b) t = deriv f t :=
   by rw [derivWithin, deriv, fderivWithin_of_mem_nhds (uIcc_mem_nhds ht)]
 
-lemma intervalIntegral.integral_congr_uIoo (h : EqOn f g (uIoo a b)) : ∫ t in a..b, f t = ∫ t in a..b, g t := by
-  apply intervalIntegral.integral_congr_ae
-  filter_upwards [eventually_mem_uIoo_of_mem_uIoc] with t ht1 ht2 using h (ht1 ht2)
+-- `intervalIntegral.integral_congr_uIoo` is now in Mathlib (same statement); the local copy was
+-- removed to avoid the name clash.
 
 end helper_integral
 

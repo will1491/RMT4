@@ -106,7 +106,7 @@ lemma non_injective_schwarz {f : ℂ → ℂ} (f_diff : DifferentiableOn ℂ f �
     rw [eq_comm, inv_mul_eq_iff_eq_mul₀ e1] at g'0_eq_mul
     rw [g'0_eq_mul, norm_mul, mul_comm, ← one_mul (1 : ℝ)]
     refine mul_lt_mul g'0_lt_1 ?_ (norm_pos_iff.mpr e1) zero_le_one
-    simp at e2 e3 ⊢
+    try simp at e2 e3 ⊢
     norm_cast
     rw [Real.norm_eq_abs, abs_sub_le_iff]
     refine ⟨?_, ?_⟩; repeat linarith

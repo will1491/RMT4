@@ -17,6 +17,6 @@ package «rMT4» where
 
 require checkdecls from git "https://github.com/PatrickMassot/checkdecls.git"
 
-require «doc-gen4» from git "https://github.com/leanprover/doc-gen4" @ "v4.29.0"
+require «doc-gen4» from git "https://github.com/leanprover/doc-gen4" @ "v4.33.0"
 
-require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.29.0"
+require mathlib from git "https://github.com/leanprover-community/mathlib4.git" @ "v4.33.0"

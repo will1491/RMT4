@@ -100,7 +100,7 @@ lemma TendstoUniformlyOn.mul_of_le
       by_cases h : g x = 0
       case pos => simp [h, half_pos hε]
       case neg =>
-        convert mul_lt_mul (hF x hx) (h1 x hx) (norm_pos_iff.mpr h) (by positivity) using 1
+        convert! mul_lt_mul (hF x hx) (h1 x hx) (norm_pos_iff.mpr h) (by positivity) using 1
         simp only [div_mul, isUnit_iff_ne_zero, Ne, hMg.ne', not_false_eq_true,
           IsUnit.mul_div_cancel_right]
     have h3 : ‖F i x * (g x - G i x)‖ < ε / 2 := by
@@ -108,7 +108,7 @@ lemma TendstoUniformlyOn.mul_of_le
       by_cases h : F i x = 0
       case pos => simp [h, half_pos hε]
       case neg =>
-        convert mul_lt_mul' (hf x hx) (hG x hx) (norm_nonneg _) hMf using 1
+        convert! mul_lt_mul' (hf x hx) (hG x hx) (norm_nonneg _) hMf using 1
         field_simp
     simp_rw [Pi.mul_apply, lxyab]
     exact (norm_add_le _ _).trans_lt (add_halves ε ▸ add_lt_add h2 h3)
@@ -227,8 +227,8 @@ lemma TendstoUniformlyOn.tendsto_circle_integral (hr : 0 < r)
     have : ∃ x ∈ sphere z₀ r, ‖F n x - f x‖ < (2 * Real.pi * r)⁻¹ * ε := by
       have : z₀ + r ∈ sphere z₀ r := by simp [hr.le, Real.norm_eq_abs]
       exact ⟨z₀ + r, this, h _ this⟩
-    convert circleIntegral.norm_integral_lt_of_norm_le_const_of_lt hr (h'.sub f_cont) (λ z hz => (h z hz).le) this
-    field_simp [hr.ne, Real.pi_ne_zero, two_ne_zero]
+    convert! circleIntegral.norm_integral_lt_of_norm_le_const_of_lt hr (h'.sub f_cont) (λ z hz => (h z hz).le) this using 1
+    exact (mul_inv_cancel_left₀ twopir_ne_zero ε).symm
 
 lemma hurwitz2_2 (hU : IsOpen U) (hF : ∀ᶠ n in p, DifferentiableOn ℂ (F n) U)
     (hf : TendstoLocallyUniformlyOn F f p U) (hr1 : 0 < r) (hr2 : sphere z₀ r ⊆ U)

@@ -40,7 +40,10 @@ def 𝓑 (U : Set ℂ) (Q : Set ℂ → Set ℂ) : Set (𝓒 U) :=
     {f ∈ 𝓗 U | ∀ K ∈ compacts U, MapsTo f K (Q K)}
 
 lemma 𝓑_const {Q : Set ℂ} : 𝓑 U (fun _ => Q) = {f ∈ 𝓗 U | MapsTo f U Q} := by
-  simp [𝓑, ← mapsTo_sUnion]
+  ext f
+  simp only [𝓑, mem_setOf_eq, and_congr_right_iff]
+  refine fun _ => ⟨fun h => ?_, fun h K hK => h.mono_left hK.1⟩
+  simpa using mapsTo_sUnion.2 h
 
 theorem isClosed_𝓑 (hU : IsOpen U) (hQ : ∀ K ∈ compacts U, IsCompact (Q K)) :
     IsClosed (𝓑 U Q) := by

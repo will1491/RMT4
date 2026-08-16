@@ -65,7 +65,7 @@ lemma bla (hf : AnalyticAt ℂ f z₀)
     rintro z hz
     rw [fderivWithin_eq_fderiv (isOpen_ball.uniqueDiffWithinAt hz) ((h hz).1.differentiableAt)]
     ext1
-    simpa [fderiv_deriv] using (h hz).2
+    simpa [fderiv_apply_one_eq_deriv] using (h hz).2
   have h4 : DifferentiableOn ℂ f (ball z₀ ε) := λ z hz => (h hz).1.differentiableWithinAt
   exact Convex.is_const_of_fderivWithin_eq_zero (convex_ball z₀ ε) h4 h3 hz (mem_ball_self hε)
 
@@ -73,8 +73,8 @@ lemma two_le_order_of_deriv_eq_zero {g : ℂ →ℂ} {p : FormalMultilinearSerie
     (hgp : HasFPowerSeriesAt g p z₀) (hp : p ≠ 0) (hg : g z₀ = 0) (hg' : deriv g z₀ = 0) :
     2 ≤ p.order := by
   classical
-  have h1 : p.coeff 1 = 0 := by simpa only [hg'] using hgp.deriv.symm
-  have h2 : p 0 = 0 := by ext1; simpa only [hg] using hgp.coeff_zero _
+  have h1 : p.coeff 1 = 0 := by simpa only [hg'] using! hgp.deriv.symm
+  have h2 : p 0 = 0 := by ext1; simpa only [hg] using! hgp.coeff_zero _
   have h3 : p 1 = 0 := by ext1; simp [h1]
   rw [FormalMultilinearSeries.order_eq_find' hp, Nat.le_find_iff]
   intro n hn
@@ -89,7 +89,7 @@ lemma tendsto_uniformly_on_add_const :
     TendstoUniformlyOn (λ (ε z : ℂ) => g z + ε) g (𝓝[≠] 0) U := by
   have : Tendsto id (𝓝[≠] (0 : ℂ)) (𝓝 0) := nhdsWithin_le_nhds
   have : TendstoUniformlyOn (λ (ε _ : ℂ) => ε) 0 (𝓝[≠] 0) U := this.tendstoUniformlyOn_const U
-  simpa using tendsto_uniformly_on_const.add this
+  simpa using! tendsto_uniformly_on_const.add this
 
 lemma deriv_ne_zero_of_inj_aux {g : ℂ → ℂ} (hU : IsOpen U) (hg : DifferentiableOn ℂ g U) (hi : InjOn g U)
     (hz₀ : z₀ ∈ U) (hgz₀ : g z₀ = 0) :

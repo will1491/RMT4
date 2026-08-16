@@ -72,7 +72,8 @@ lemma eventually_deriv_div_self_eq (hp : HasFPowerSeriesAt f p z₀) (h : p ≠ 
   obtain ⟨r, h2⟩ := hp.has_fpower_series_iterate_dslope_fslope p.order
   have lh1 := h2.differentiableOn.eventually_differentiableAt (EMetric.ball_mem_nhds _ h2.r_pos)
   have lh2 := hp.dslope_order_eventually_ne_zero h
-  have lh3 := eventually_eventually_nhds.mpr hp.eq_pow_order_mul_iterate_dslope
+  have lh3 : ∀ᶠ z in 𝓝 z₀, ∀ᶠ y in 𝓝 z, f y = (y - z₀) ^ p.order • g y :=
+    eventually_eventually_nhds.mpr (.of_forall hp.eq_pow_order_mul_iterate_dslope)
   filter_upwards [lh1, lh2, lh3] with z using deriv_div_self_eq_div_add_deriv_div_self
 
 lemma cindex_eq_zero (hU : IsOpen U) (hr : 0 < r) (hcr : closedBall c r ⊆ U)
@@ -114,7 +115,9 @@ lemma cindex_eq_order_aux (hU : IsOpen U) (hr : 0 < r) (h0 : closedBall z₀ r �
     have := cindex_eq_zero hU hr h0 h1 h2
     simpa [cindex, Real.pi_ne_zero, I_ne_zero] using this
   have e7 : (∮ z in C(z₀, r), c / (z - z₀)) = 2 * π * I * c := by
-    simpa [div_eq_mul_inv, mul_comm _ _⁻¹] using circle_integral_sub_center_inv_smul hr
+    have h := circle_integral_sub_center_inv_smul (v := c) (c := z₀) hr
+    simp only [smul_eq_mul] at h
+    simpa [div_eq_mul_inv, mul_comm _ _⁻¹] using h
   simp [field, cindex, e4, e5, e6, e7]
 
 lemma exists_cindex_eq_order' (hp : HasFPowerSeriesAt f p z₀) (h : p ≠ 0) :
